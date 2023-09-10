@@ -19,6 +19,12 @@ This should confirm that EKS cluster is up and running.
 
     kubectl get ns  
 
+## Switching between Kubernetes Cluster
+
+Ensure context exist in the file `cat ~/.kube/config`
+
+`kubectl get nodes --context=iam-root-account@demoXXX.us-east-2.eksctl.io`
+
 # Deploy Nginx on a Kubernetes Cluster  
 Let us run some apps to make sure they are deployed to Kuberneter cluster. The below command will create deployment:  
   
