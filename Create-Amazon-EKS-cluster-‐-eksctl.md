@@ -25,7 +25,7 @@ Ensure context exist in the file `cat ~/.kube/config`
 
 `kubectl get nodes --context=iam-root-account@demoXXX.us-east-2.eksctl.io`
 
-# Deploy Nginx on a Kubernetes Cluster  
+## Deploy Nginx on a Kubernetes Cluster  
 Let us run some apps to make sure they are deployed to Kuberneter cluster. The below command will create deployment:  
   
     kubectl create deployment nginx --image=nginx  
@@ -35,8 +35,13 @@ Let us run some apps to make sure they are deployed to Kuberneter cluster. The b
 
     kubectl get deployments
 
-# Delete EKS Cluster using eksctl
+## Delete EKS Cluster using eksctl
 
     eksctl delete cluster --name demo-eks --region us-east-2
 
 the above command should delete the EKS cluster in AWS, it might take a few mins to clean up the cluster.
+
+## Update label
+
+`kubectl --context=ctx-1 label namespace test istio-injection=on --overwrite` 
+namespace/test labeled
